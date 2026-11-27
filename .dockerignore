@@ -5,3 +5,5 @@
 .env
 .DS_Store
 latest-run.json
+data/
+blind_ledger.json

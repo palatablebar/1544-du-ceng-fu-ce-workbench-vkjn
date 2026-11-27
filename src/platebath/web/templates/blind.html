@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>盲抽校准签出 · 镀层复测工作台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+  <script defer src="{{ url_for('static', filename='blind.js') }}"></script>
+</head>
+<body class="laboratory">
+<a class="skip" href="#main">跳到盲抽签出</a>
+<div class="shell">
+  <aside class="rail" aria-label="工作环节">
+    <a class="mark" href="/" aria-label="返回主工作台">BATH CONTROL</a>
+    <div class="role">机加工电镀质检员 · 跨班签出</div>
+    <nav aria-label="页面">
+      <a class="ghost" href="/" style="display:block;text-align:center;text-decoration:none">返回复测工作台</a>
+    </nav>
+  </aside>
+  <div class="work">
+    <header class="masthead">
+      <div class="headline">
+        <p class="location">盲抽名单先锁 · 抽谁不看厚差预测</p>
+        <h1>厚差校准盲抽签出</h1>
+      </div>
+    </header>
+    <main id="main" class="work-area">
+      <form id="blind-form" class="scenario">
+        <div class="scenario-label">
+          <strong>本班盲抽校准</strong><span>加测只挤未开测盲抽，已开测照做</span>
+        </div>
+        <label for="shift-id">班次号</label>
+        <input type="text" id="shift-id" placeholder="SH-20261127-A" required>
+        <label for="blind-capacity">盲抽工位</label>
+        <input type="number" id="blind-capacity" min="0" max="60" step="1" value="10" required>
+        <label for="lock-day">锁窗工日</label>
+        <input type="number" id="lock-day" min="0" step="1" value="96" required>
+        <button type="submit">锁定并签出</button>
+      </form>
+
+      <div class="scenario" style="margin-top:10px">
+        <div class="scenario-label"><strong>现场回填</strong><span>留空表示无该项</span></div>
+        <label style="flex:1;min-width:200px">工艺加测 JSON
+          <input type="text" id="extras" placeholder='[{"key":"PX-1","cohort":"补镀线","cost":2}]' style="width:100%">
+        </label>
+        <label style="flex:1;min-width:160px">已开测单号
+          <input type="text" id="started" placeholder='["PL-1260"]' style="width:100%">
+        </label>
+        <label style="flex:2;min-width:260px">实绩回传 [单号,实绩,工日]
+          <input type="text" id="readbacks" placeholder='[["PL-1260",2.05,95]]' style="width:100%">
+        </label>
+      </div>
+
+      <p id="blind-status" class="detail-note" role="status">填写后签出；同班次重跑返回原签，不重复占位。</p>
+
+      <div class="desk-grid">
+        <section class="panel" aria-labelledby="zone-title">
+          <div class="panel-head"><h2 id="zone-title">各区下一班处置与校准依据</h2></div>
+          <div id="zone-result" class="table-scroll"><p class="empty">尚未签出</p></div>
+        </section>
+        <section class="panel" aria-labelledby="draw-title">
+          <div class="panel-head"><h2 id="draw-title">盲抽名单处置轨迹</h2></div>
+          <div id="draw-result" class="table-scroll"><p class="empty">尚未签出</p></div>
+        </section>
+        <section class="panel" aria-labelledby="ledger-title">
+          <div class="panel-head"><h2 id="ledger-title">历史签出台账（原签可查）</h2></div>
+          <div id="ledger-zones" class="table-scroll"></div>
+        </section>
+        <section class="panel" aria-labelledby="staged-title">
+          <div class="panel-head"><h2 id="staged-title">晚到实绩挂账</h2><span>留给下一次校准</span></div>
+          <div id="staged" class="table-scroll"></div>
+        </section>
+      </div>
+
+      <section class="panel" style="margin-top:14px" aria-labelledby="hist-title">
+        <div class="panel-head"><h2 id="hist-title">按区查原签</h2></div>
+        <div class="scenario">
+          <label for="zone-name">作业区</label>
+          <input type="text" id="zone-name" placeholder="补镀线">
+          <button type="button" class="ghost" id="query-zone">查询校准依据</button>
+        </div>
+        <div id="zone-history" class="table-scroll"></div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

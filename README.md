@@ -8,10 +8,11 @@
 docker compose up -d --build
 ```
 
-访问 `http://127.0.0.1:18643`。样例是可复算的模拟班次，涵盖正常历史、较迟回执、最新冲突版、缺测单和临时分区。
+访问 `http://127.0.0.1:18643`。样例是可复算的模拟班次，涵盖正常历史、较迟回执、最新冲突版、缺测单和临时分区。盲抽校准签出在 `/blind`：名单先锁、抽谁不看厚差预测，加测只挤未开测盲抽，晚到实绩挂账留到下一次校准。
 
 ```sh
 docker compose exec -T app python -m platebath.entry evaluate --capacity 8 --strategy focus
+docker compose exec -T app python -m platebath.entry blind-run --shift-id SH-DEMO --capacity 10 --lock-day 96
 docker compose exec -T app pytest -q
 docker compose down --remove-orphans
 ```
